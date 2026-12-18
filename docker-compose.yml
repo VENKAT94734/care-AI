@@ -1,0 +1,15 @@
+services:
+  carevoice:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/carevoice.db
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - carevoice_data:/data
+    restart: unless-stopped
+
+volumes:
+  carevoice_data:
